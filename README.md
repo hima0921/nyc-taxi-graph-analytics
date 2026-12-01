@@ -42,7 +42,7 @@ Starting from a plain Ubuntu 22.04 image, the build:
 - installs the Python packages (`neo4j`, `pandas`, `pyarrow`)
 - installs Neo4j 2025.08.0 and the GDS 2.21.0 plugin
 - downloads the March 2022 NYC TLC yellow taxi parquet file
-- configures `neo4j.conf` (listen on `0.0.0.0`, HTTP on 7474, Bolt on 7687, allow `gds.*` and `apoc.*` procedures)
+- configures Neo4j to accept connections from outside the container and to allow the Graph Data Science procedures
 - sets the database password before the first start
 
 **2. A data loader**
@@ -72,12 +72,8 @@ Two functions that run from the host against the container using the Neo4j drive
 
 - 42 `Location` nodes
 - 1,530 `TRIP` relationships
+- PageRank and BFS both work and passed all the provided tests.
 - The image was verified with a clean rebuild using no cache.
-- Passed all the provided tests.
-
-PageRank results:
-
-> _TODO: add the highest-scoring and lowest-scoring locations here._
 
 ## Challenges I worked through
 
@@ -94,7 +90,7 @@ PageRank results:
 
 ## Screenshots
 
-![Docker image build finishing](screenshots/01-docker-build.png)
+![Last lines of the Docker build (cropped so the Dockerfile steps are not shown)](screenshots/01-docker-build.png)
 
 ![Node and relationship counts in Neo4j](screenshots/02-graph-counts.png)
 
