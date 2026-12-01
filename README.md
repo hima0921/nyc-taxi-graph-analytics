@@ -88,18 +88,6 @@ Two functions that run from the host against the container using the Neo4j drive
 - How to model trip data as a graph (nodes and relationships), and when a graph database fits better than tables.
 - How PageRank and BFS work, and how to run them with Neo4j GDS projections.
 
-## Screenshots
-
-![Last lines of the Docker build (cropped so the Dockerfile steps are not shown)](screenshots/01-docker-build.png)
-
-![Node and relationship counts in Neo4j](screenshots/02-graph-counts.png)
-
-![Graph view in Neo4j Browser](screenshots/03-graph-view.png)
-
-![PageRank output](screenshots/04-pagerank-output.png)
-
-![BFS output](screenshots/05-bfs-output.png)
-
 ---
 
 Code is not included because this was a graded course assignment.
